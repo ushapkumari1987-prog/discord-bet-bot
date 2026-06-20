@@ -12,7 +12,7 @@ class Stats(commands.Cog):
         target = member or ctx.author
         user = await get_or_create_user(str(target.id), target.display_name)
         net = float(user["total_won"]) - float(user["total_lost"])
-        e = discord.Embed(color=BRAND_COLOR, title=f"📈 {target.display_name}'s Stats")
+        e = discord.Embed(color=BRAND_COLOR, title=f"<:chart_up:1463887793074995434> {target.display_name}'s Stats")
         e.add_field(name="Balance", value=f"${float(user['balance']):.2f}", inline=True)
         e.add_field(name="Wagered", value=f"${float(user['total_wagered']):.2f}", inline=True)
         e.add_field(name="Games", value=str(user["games_played"]), inline=True)
