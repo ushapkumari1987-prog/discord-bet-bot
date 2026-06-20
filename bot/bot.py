@@ -22,9 +22,18 @@ async def create_bot():
         print(f"\n✅ ZeTher Casino online as {bot.user} ({bot.user.id})")
         print(f"   Servers: {len(bot.guilds)}")
         from db.helpers import get_pool
-        await get_pool()
-        print("   DB connected and tables ready")
-        await _load_cogs(bot)
+
+try:
+    await get_pool()
+    print("DB connected and tables ready")
+except Exception as e:
+    print(f"DB ERROR: {e}")
+
+try:
+    await _load_cogs(bot)
+    print("Cogs loaded")
+except Exception as e:
+    print(f"COG ERROR: {e}")
         from bot.monitors.deposit_monitor import DepositMonitor
         from bot.monitors.sol_deposit_monitor import SolDepositMonitor
         from bot.monitors.withdrawal_monitor import WithdrawalMonitor
