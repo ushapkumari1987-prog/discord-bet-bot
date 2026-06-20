@@ -27,7 +27,7 @@ class Redeem(commands.Cog):
             await add_balance(str(ctx.author.id), amt)
             await conn.execute("UPDATE redeem_codes SET uses_left=uses_left-1 WHERE code=$1", code.upper())
             await conn.execute("INSERT INTO redeem_uses (code,discord_id) VALUES ($1,$2)", code.upper(), str(ctx.author.id))
-        e = discord.Embed(color=BRAND_COLOR, title="🎉 Redeemed!")
+        e = discord.Embed(color=BRAND_COLOR, title="<a:stolen_emoji_blaze:1518033866412003550> Redeemed!")
         e.description = f"**${amt:.2f}** added to your balance!"
         e.set_footer(text=FOOTER)
         await ctx.reply(embed=e)
