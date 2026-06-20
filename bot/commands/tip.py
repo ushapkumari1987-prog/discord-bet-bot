@@ -27,7 +27,7 @@ class Tip(commands.Cog):
         await subtract_balance(str(ctx.author.id), bet)
         await get_or_create_user(str(member.id), member.display_name)
         await add_balance(str(member.id), bet)
-        e = discord.Embed(color=BRAND_COLOR, title="💸 Tip Sent!")
+        e = discord.Embed(color=BRAND_COLOR, title="<:stolen_emoji_blaze:1517931605270724791> Tip Sent!")
         e.description = f"**{ctx.author.display_name}** ➠ **{member.display_name}** — **${bet:.2f}**"
         e.set_footer(text=FOOTER)
         await ctx.reply(embed=e)
