@@ -6,7 +6,7 @@ from db.helpers import get_or_create_user, subtract_balance, add_balance, record
 from bot.utils.embeds import WIN_COLOR, LOSE_COLOR, BRAND_COLOR, FOOTER, error_embed, parse_bet, MIN_BET, MAX_BET
 from bot.utils.channel_guard import require_gamble_channel
 
-GRID = 25
+GRID = 20
 MULT_TABLE = {1: 1.03, 2: 1.08, 3: 1.16, 4: 1.26, 5: 1.39, 6: 1.55, 7: 1.76, 8: 2.03, 9: 2.41,
               10: 2.94, 11: 3.71, 12: 4.91, 13: 6.88, 14: 10.4, 15: 17.0, 16: 31.0, 17: 66.0, 18: 170.0}
 active_mines = {}
