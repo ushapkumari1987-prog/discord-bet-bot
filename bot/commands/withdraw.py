@@ -22,7 +22,7 @@ class Withdraw(commands.Cog):
         bal = float(user["balance"])
         bet = parse_bet(amount, bal)
         if not bet or bet < 5.0:
-            await ctx.reply(embed=error_embed("Minimum withdrawal is **$5.00**"))
+            await ctx.reply(embed=error_embed("Minimum withdrawal is **$1.00**"))
             return
         if bet > bal:
             await ctx.reply(embed=error_embed("Insufficient balance."))
@@ -33,7 +33,7 @@ class Withdraw(commands.Cog):
             await conn.execute(
                 "INSERT INTO withdrawals (discord_id,username,coin,address,usd_amount,status) VALUES ($1,$2,$3,$4,$5,'pending')",
                 str(ctx.author.id), ctx.author.display_name, coin.lower(), address, bet)
-        e = discord.Embed(color=BRAND_COLOR, title="💸 Withdrawal Queued")
+        e = discord.Embed(color=BRAND_COLOR, title="<:stolen_emoji_blaze:1517931605270724791>Withdrawal Queued")
         e.description = f"**${bet:.2f}** → {coin.upper()}\nAddress: `{address}`\nProcessed within ~15 minutes."
         e.set_footer(text=FOOTER)
         await ctx.reply(embed=e)
