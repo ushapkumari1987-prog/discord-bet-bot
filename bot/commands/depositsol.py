@@ -26,11 +26,11 @@ class DepositSol(commands.Cog):
                     address, idx, str(ctx.author.id))
         e = discord.Embed(color=0x9333ea, title="🞫 SOL Deposit")
         e.description = f"Send **Solana (SOL)** to your unique address.\nCredits automatically.\n\n`{address}`"
-        e.add_field(name="⚠️ Important", value="Only send SOL — min deposit $0.01", inline=False)
+        e.add_field(name="<a:error:1517925693080731788> Important", value="Only send SOL — min deposit $0.01", inline=False)
         e.set_footer(text=FOOTER)
         try:
             await ctx.author.send(embed=e)
-            await ctx.reply(embed=discord.Embed(color=BRAND_COLOR, description="✅ SOL address sent to your DMs!").set_footer(text=FOOTER))
+            await ctx.reply(embed=discord.Embed(color=BRAND_COLOR, description="<a:tick:1517925929916301332> SOL address sent to your DMs!").set_footer(text=FOOTER))
         except discord.Forbidden:
             await ctx.reply(embed=e)
 
