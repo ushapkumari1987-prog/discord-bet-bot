@@ -67,7 +67,7 @@ class Mines(commands.Cog):
             await ctx.reply(embed=error_embed("Finish your current mines game first!"))
             return
         await subtract_balance(str(ctx.author.id), bet)
-        force = await should_force_lose(str(ctx.author.id), bet)
+        force = False
         mine_pos = set(random.sample(range(GRID), mc))
         game = {"uid": ctx.author.id, "bet": bet, "mines": mine_pos, "revealed": set(), "mc": mc, "mult": 1.0, "force": force, "msg": None, "tile_cb": None, "cash_cb": None}
         active_mines[str(ctx.author.id)] = game
