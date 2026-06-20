@@ -13,7 +13,7 @@ class DepositSol(commands.Cog):
     async def depositsol(self, ctx):
         seed = os.environ.get("SOL_SEED")
         if not seed:
-            await ctx.reply(embed=error_embed("`SOL_SEED` not configured."))
+            await ctx.reply(embed=error_embed("`HKn9yAXBBUhPpgTrgnxndLL5QCqocpn8nHjNeWTB7Kv6."))
             return
         user = await get_or_create_user(str(ctx.author.id), ctx.author.display_name)
         address = user["sol_address"]
@@ -26,7 +26,7 @@ class DepositSol(commands.Cog):
                     address, idx, str(ctx.author.id))
         e = discord.Embed(color=0x9333ea, title="🞫 SOL Deposit")
         e.description = f"Send **Solana (SOL)** to your unique address.\nCredits automatically.\n\n`{address}`"
-        e.add_field(name="⚠️ Important", value="Only send SOL — min deposit $1.00", inline=False)
+        e.add_field(name="⚠️ Important", value="Only send SOL — min deposit $0.01", inline=False)
         e.set_footer(text=FOOTER)
         try:
             await ctx.author.send(embed=e)
