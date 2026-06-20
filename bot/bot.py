@@ -1,3 +1,4 @@
+
 import discord
 from discord.ext import commands
 import os
@@ -27,37 +28,27 @@ async def create_bot():
     @bot.event
     async def on_ready():
         print(f"\n✅ ZeTher Casino online as {bot.user} ({bot.user.id})")
-        print(f"   Servers: {len(bot.guilds)}")
+        print(f"Servers: {len(bot.guilds)}")
 
-        from db.helpers import get_pool
+        print("STEP 1")
 
         try:
+            from db.helpers import get_pool
+            print("STEP 2")
+
             await get_pool()
-            print("✅ DB connected and tables ready")
+            print("STEP 3 - DB OK")
+
         except Exception as e:
-            print(f"❌ DB ERROR: {e}")
+            print(f"DB ERROR: {e}")
 
         try:
+            print("STEP 4 - Loading cogs")
             await _load_cogs(bot)
-            print("✅ Cogs loaded")
-        except Exception as e:
-            print(f"❌ COG ERROR: {e}")
-
-        try:
-            from bot.monitors.deposit_monitor import DepositMonitor
-            from bot.monitors.sol_deposit_monitor import SolDepositMonitor
-            from bot.monitors.withdrawal_monitor import WithdrawalMonitor
-            from bot.monitors.leaderboard_monitor import LeaderboardMonitor
-
-            asyncio.create_task(DepositMonitor(bot).start())
-            asyncio.create_task(SolDepositMonitor(bot).start())
-            asyncio.create_task(WithdrawalMonitor(bot).start())
-            asyncio.create_task(LeaderboardMonitor(bot).start())
-
-            print("✅ Monitors started")
+            print("STEP 5 - Cogs loaded")
 
         except Exception as e:
-            print(f"❌ MONITOR ERROR: {e}")
+            print(f"COG ERROR: {e}")
 
     @bot.event
     async def on_message(message):
@@ -69,16 +60,7 @@ async def create_bot():
 
     @bot.event
     async def on_command_error(ctx, error):
-        if isinstance(error, commands.CommandNotFound):
-            return
-
-        if isinstance(error, commands.MissingRequiredArgument):
-            await ctx.reply(
-                f"❌ Missing argument: `{error.param.name}`"
-            )
-            return
-
-        print(f"Error in {ctx.command}: {error}")
+        print(f"COMMAND ERROR: {error}")
 
     return bot
 
@@ -91,18 +73,21 @@ async def _load_cogs(bot):
     loaded = 0
 
     for pkg in [cmd_pkg, games_pkg, owner_pkg]:
+        print(f"Scanning {pkg.__name__}")
+
         for _, name, _ in pkgutil.iter_modules(pkg.__path__):
             module_path = f"{pkg.__name__}.{name}"
 
             try:
+                print(f"Loading {module_path}")
+
                 mod = importlib.import_module(module_path)
 
                 if hasattr(mod, "setup"):
                     await bot.add_cog(mod.setup(bot))
                     loaded += 1
-                    print(f"   Loaded: {name}")
 
             except Exception as e:
-                print(f"   Failed to load {name}: {e}")
+                print(f"Failed to load {module_path}: {e}")
 
-    print(f"   Loaded {loaded} command cogs")
+    print(f"Loaded {loaded} command cogs")
