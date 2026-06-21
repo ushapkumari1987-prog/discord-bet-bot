@@ -151,8 +151,8 @@ class Mines(commands.Cog):
             )
 
             e = discord.Embed(
-                color=BRAND_COLOR,
-                title=f"💣"Mines — {g['mc']} mines"
+    color=BRAND_COLOR,
+    title=f"💣 Mines — {g['mc']} mines"
             )
 
             e.description = (
