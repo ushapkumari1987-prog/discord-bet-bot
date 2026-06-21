@@ -26,7 +26,7 @@ def _mines_view(game):
         revealed = i in game["revealed"]
 
         btn = Button(
-            label="💎" if revealed else "·",
+            label="<:stolen_emoji_blaze:1517931133487022191>" if revealed else "·",
             row=i // 5,
             style=discord.ButtonStyle.success if revealed else discord.ButtonStyle.secondary,
             disabled=revealed
@@ -45,7 +45,7 @@ def _mines_view(game):
     payout = round(game["bet"] * game["mult"], 2)
 
     co = Button(
-        label=f"💰 Cash Out ${payout:.2f}",
+        label=f"<a:stolen_emoji_blaze:1518034488913952910> Cash Out ${payout:.2f}",
         style=discord.ButtonStyle.success,
         disabled=not game["revealed"]
     )
@@ -125,7 +125,7 @@ class Mines(commands.Cog):
 
                 e = discord.Embed(
                     color=LOSE_COLOR,
-                    title="💣 BOOM!"
+                    title="<:stolen_emoji_blaze:1517931036351270973>BOOM!"
                 )
 
                 e.description = (
@@ -152,7 +152,7 @@ class Mines(commands.Cog):
 
             e = discord.Embed(
                 color=BRAND_COLOR,
-                title=f"💎 Mines — {g['mc']} mines"
+                title=f"<:stolen_emoji_blaze:1517931133487022191> Mines — {g['mc']} mines"
             )
 
             e.description = (
@@ -176,14 +176,14 @@ class Mines(commands.Cog):
             await add_balance(str(ctx.author.id), payout)
             await house_loses(payout - g["bet"])
             await record_bet(str(ctx.author.id), interaction.user.display_name, "mines", g["bet"], payout, "win", g["mult"])
-            e = discord.Embed(color=WIN_COLOR, title="💰 Mines — Cashed Out!")
+            e = discord.Embed(color=WIN_COLOR, title="<a:stolen_emoji_blaze:1518034488913952910> Mines — Cashed Out!")
             e.description = f"**${g['bet']:.2f}** → **${payout:.2f}** ({g['mult']:.2f}x)"
             e.set_footer(text=FOOTER)
             await g["msg"].edit(embed=e, view=None)
 
         game["tile_cb"] = tile_cb
         game["cash_cb"] = cash_cb
-        e = discord.Embed(color=BRAND_COLOR, title=f"💣 Mines — {mc} mines")
+        e = discord.Embed(color=BRAND_COLOR, title=f"<:stolen_emoji_blaze:1517931036351270973> Mines — {mc} mines")
         e.description = f"Bet: **${bet:.2f}** · Click tiles to reveal. Avoid mines!"
         e.set_footer(text=FOOTER)
         msg = await ctx.reply(embed=e, view=_mines_view(game))
