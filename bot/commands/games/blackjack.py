@@ -6,15 +6,32 @@ from db.helpers import get_or_create_user, subtract_balance, add_balance, record
 from bot.utils.embeds import WIN_COLOR, LOSE_COLOR, BRAND_COLOR, FOOTER, error_embed, parse_bet, MIN_BET, MAX_BET
 from bot.utils.channel_guard import require_gamble_channel
 
-DECK = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
+SUITS = ["H", "D", "C", "S"]
 
+DECK = []
+for suit in SUITS:
+    for rank in ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]:
+        DECK.append(f"{rank}{suit}")
 def hand_val(hand):
-    val = sum((10 if c in ("J", "Q", "K") else (11 if c == "A" else int(c))) for c in hand)
-    aces = hand.count("A")
-    while val > 21 and aces:
-        val -= 10
+    total = 0
+    aces = 0
+
+    for card in hand:
+        rank = card[:-1]
+
+        if rank == "A":
+            total += 11
+            aces += 1
+        elif rank in ("J", "Q", "K"):
+            total += 10
+        else:
+            total += int(rank)
+
+    while total > 21 and aces:
+        total -= 10
         aces -= 1
-    return val
+
+    return total
 
 def hstr(hand):
     return " ".join(f"`{c}`" for c in hand)
@@ -50,6 +67,10 @@ class Blackjack(commands.Cog):
         random.shuffle(deck)
         player = [deck.pop(), deck.pop()]
         dealer = [deck.pop(), deck.pop()]
+        
+        print("PLAYER:", player)
+        print("DEALER:", dealer)
+        
         game = {"uid": ctx.author.id, "bet": bet, "player": player, "dealer": dealer, "deck": deck, "force": force, "msg": None}
         active_bj[str(ctx.author.id)] = game
 
