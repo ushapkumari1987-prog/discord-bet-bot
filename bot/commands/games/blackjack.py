@@ -5,6 +5,7 @@ from discord.ui import View, Button
 from db.helpers import get_or_create_user, subtract_balance, add_balance, record_bet, house_wins, house_loses, should_force_lose
 from bot.utils.embeds import WIN_COLOR, LOSE_COLOR, BRAND_COLOR, FOOTER, error_embed, parse_bet, MIN_BET, MAX_BET
 from bot.utils.channel_guard import require_gamble_channel
+from bot.utils.blackjack_image import render_blackjack
 
 SUITS = ["H", "D", "C", "S"]
 
@@ -146,15 +147,15 @@ class Blackjack(commands.Cog):
         e.set_footer(text=FOOTER)
         image_path = render_blackjack(player, [dealer[0]])
 
-file = discord.File(image_path, filename="blackjack.png")
+        file = discord.File(image_path, filename="blackjack.png")
+        e.set_image(url="attachment://blackjack.png")
 
-e.set_image(url="attachment://blackjack.png")
+        msg = await ctx.reply(
+            embed=e,
+            file=file,
+            view=_view()
+        )
 
-msg = await ctx.reply(
-    embed=e,
-    file=file,
-    view=_view()
-)
         game["msg"] = msg
 
 def setup(bot):
