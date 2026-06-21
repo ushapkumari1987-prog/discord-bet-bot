@@ -13,7 +13,8 @@ active_mines = {}
 
 def _mines_view(game):
     view = View(timeout=300)
-     for i in range(GRID):
+
+    for i in range(GRID):
         revealed = i in game["revealed"]
 
         btn = Button(
@@ -22,22 +23,35 @@ def _mines_view(game):
             style=discord.ButtonStyle.success if revealed else discord.ButtonStyle.secondary,
             disabled=revealed
         )
+
         async def cb(interaction, idx=i):
             if interaction.user.id != game["uid"]:
                 return await interaction.response.defer()
+
             await interaction.response.defer()
             await game["tile_cb"](interaction, idx)
+
         btn.callback = cb
         view.add_item(btn)
+
     payout = round(game["bet"] * game["mult"], 2)
-    co = Button(label=f"💰 Cash Out ${payout:.2f}", style=discord.ButtonStyle.success, disabled=not game["revealed"])
+
+    co = Button(
+        label=f"💰 Cash Out ${payout:.2f}",
+        style=discord.ButtonStyle.success,
+        disabled=not game["revealed"]
+    )
+
     async def co_cb(interaction):
         if interaction.user.id != game["uid"]:
             return await interaction.response.defer()
+
         await interaction.response.defer()
         await game["cash_cb"](interaction)
+
     co.callback = co_cb
     view.add_item(co)
+
     return view
 
 class Mines(commands.Cog):
