@@ -45,7 +45,7 @@ def _mines_view(game):
     payout = round(game["bet"] * game["mult"], 2)
 
     co = Button(
-        label=f"💰"Cash Out ${payout:.2f}",
+    label=f"💰 Cash Out ${payout:.2f}",
         style=discord.ButtonStyle.success,
         disabled=not game["revealed"]
     )
