@@ -13,15 +13,15 @@ active_mines = {}
 
 def _mines_view(game):
     view = View(timeout=300)
-    for i in range(GRID):
-    revealed = i in game["revealed"]
+     for i in range(GRID):
+        revealed = i in game["revealed"]
 
-    btn = Button(
-        label="💎" if revealed else "·",
-        row=i // 5,
-        style=discord.ButtonStyle.success if revealed else discord.ButtonStyle.secondary,
-        disabled=revealed
-    )
+        btn = Button(
+            label="💎" if revealed else "·",
+            row=i // 5,
+            style=discord.ButtonStyle.success if revealed else discord.ButtonStyle.secondary,
+            disabled=revealed
+        )
         async def cb(interaction, idx=i):
             if interaction.user.id != game["uid"]:
                 return await interaction.response.defer()
