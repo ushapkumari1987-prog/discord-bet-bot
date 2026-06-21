@@ -144,7 +144,17 @@ class Blackjack(commands.Cog):
         e = discord.Embed(color=BRAND_COLOR, title="🃏 Blackjack")
         e.description = f"Your: {hstr(player)} = **{pv}**\nDealer: `{dealer[0]}` + `?`"
         e.set_footer(text=FOOTER)
-        msg = await ctx.reply(embed=e, view=_view())
+        image_path = render_blackjack(player, [dealer[0]])
+
+file = discord.File(image_path, filename="blackjack.png")
+
+e.set_image(url="attachment://blackjack.png")
+
+msg = await ctx.reply(
+    embed=e,
+    file=file,
+    view=_view()
+)
         game["msg"] = msg
 
 def setup(bot):
