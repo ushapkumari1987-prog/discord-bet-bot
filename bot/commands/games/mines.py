@@ -100,71 +100,73 @@ class Mines(commands.Cog):
         active_mines[str(ctx.author.id)] = game
 
         async def tile_cb(interaction, idx):
-    g = active_mines.get(str(ctx.author.id))
-    if not g:
-        return
+            g = active_mines.get(str(ctx.author.id))
+            if not g:
+                return
 
-    uid = str(ctx.author.id)
-
-    is_mine = idx in g["mines"]
-
-    if is_mine:
-        active_mines.pop(uid, None)
-
-        await house_wins(g["bet"])
-
-        e = discord.Embed(color=LOSE_COLOR, title="💣 BOOM!")
-        e.description = f"You hit a mine! Lost ${g['bet']:.2f}"
-        e.set_footer(text=FOOTER)
-
-        await g["msg"].edit(embed=e, view=None)
-        return
-
-    # SAFE TILE
-    g["revealed"].add(idx)
-
-    g["mult"] = get_multiplier(len(g["revealed"]), g["mc"])
-
-    e = discord.Embed(color=BRAND_COLOR, title="💎 Mines")
-    e.description = f"Multiplier: {g['mult']:.2f}x"
-    e.set_footer(text=FOOTER)
-
-    await g["msg"].edit(embed=e, view=_mines_view(g))
-
-    cleared = len(g["revealed"])
-    g["mult"] = get_multiplier(cleared, mc)
-
-    e = discord.Embed(
-        color=BRAND_COLOR,
-        title=f"💎 Mines — {mc} mines"
-    )
-
-    e.description = (
-        f"Cleared **{cleared}** tiles · **{g['mult']:.2f}x**\n"
-        f"Cash out: **${g['bet'] * g['mult']:.2f}**"
-    )
-
-    e.set_footer(text=FOOTER)
-
-    await g["msg"].edit(embed=e, view=_mines_view(g))
             uid = str(ctx.author.id)
+            is_mine = idx in g["mines"]
+
             if is_mine:
                 active_mines.pop(uid, None)
+
                 await house_wins(g["bet"])
-                await record_bet(uid, interaction.user.display_name, "mines", g["bet"], 0, "lose", 0, f"mines:{mc}")
-                e = discord.Embed(color=LOSE_COLOR, title="💣 BOOM!")
-                e.description = f"Hit a mine! Lost **${g['bet']:.2f}**"
+
+                await record_bet(
+                    uid,
+                    interaction.user.display_name,
+                    "mines",
+                    g["bet"],
+                    0,
+                    "lose",
+                    0,
+                    f"mines:{mc}"
+                )
+
+                e = discord.Embed(
+                    color=LOSE_COLOR,
+                    title="💣 BOOM!"
+                )
+
+                e.description = (
+                    f"Hit a mine!\n"
+                    f"Lost **${g['bet']:.2f}**"
+                )
+
                 e.set_footer(text=FOOTER)
-                await g["msg"].edit(embed=e, view=None)
-            else:
-                g["revealed"].add(idx)
-                cleared = len(g["revealed"])
-                raw_mult = MULT_TABLE.get(cleared, 1.0)
-                g["mult"] = max(1.01, round(raw_mult * (mc / 4.0), 2))
-                e = discord.Embed(color=BRAND_COLOR, title=f"💎 Mines — {mc} mines")
-                e.description = f"Cleared **{cleared}** tiles · **{g['mult']:.2f}x**\nCash out: **${g['bet'] * g['mult']:.2f}**"
-                e.set_footer(text=FOOTER)
-                await g["msg"].edit(embed=e, view=_mines_view(g))
+
+                await g["msg"].edit(
+                    embed=e,
+                    view=None
+                )
+                return
+
+            g["revealed"].add(idx)
+
+            cleared = len(g["revealed"])
+
+            g["mult"] = get_multiplier(
+                cleared,
+                g["mc"]
+            )
+
+            e = discord.Embed(
+                color=BRAND_COLOR,
+                title=f"💎 Mines — {g['mc']} mines"
+            )
+
+            e.description = (
+                f"Cleared **{cleared}** tiles · "
+                f"**{g['mult']:.2f}x**\n"
+                f"Cash out: **${g['bet'] * g['mult']:.2f}**"
+            )
+
+            e.set_footer(text=FOOTER)
+
+            await g["msg"].edit(
+                embed=e,
+                view=_mines_view(g)
+            )
 
         async def cash_cb(interaction):
             g = active_mines.pop(str(ctx.author.id), None)
