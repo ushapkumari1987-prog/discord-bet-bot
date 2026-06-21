@@ -104,8 +104,25 @@ class Mines(commands.Cog):
             if not g:
                 return
             is_mine = idx in g["mines"]
-            if g["force"] and not g["revealed"]:
-                is_mine = True
+            else:
+    g["revealed"].add(idx)
+
+    cleared = len(g["revealed"])
+    g["mult"] = get_multiplier(cleared, mc)
+
+    e = discord.Embed(
+        color=BRAND_COLOR,
+        title=f"💎 Mines — {mc} mines"
+    )
+
+    e.description = (
+        f"Cleared **{cleared}** tiles · **{g['mult']:.2f}x**\n"
+        f"Cash out: **${g['bet'] * g['mult']:.2f}**"
+    )
+
+    e.set_footer(text=FOOTER)
+
+    await g["msg"].edit(embed=e, view=_mines_view(g))
             uid = str(ctx.author.id)
             if is_mine:
                 active_mines.pop(uid, None)
