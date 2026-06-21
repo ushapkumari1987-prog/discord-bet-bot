@@ -100,12 +100,36 @@ class Mines(commands.Cog):
         active_mines[str(ctx.author.id)] = game
 
         async def tile_cb(interaction, idx):
-            g = active_mines.get(str(ctx.author.id))
-            if not g:
-                return
-            is_mine = idx in g["mines"]
-            else:
+    g = active_mines.get(str(ctx.author.id))
+    if not g:
+        return
+
+    uid = str(ctx.author.id)
+
+    is_mine = idx in g["mines"]
+
+    if is_mine:
+        active_mines.pop(uid, None)
+
+        await house_wins(g["bet"])
+
+        e = discord.Embed(color=LOSE_COLOR, title="💣 BOOM!")
+        e.description = f"You hit a mine! Lost ${g['bet']:.2f}"
+        e.set_footer(text=FOOTER)
+
+        await g["msg"].edit(embed=e, view=None)
+        return
+
+    # SAFE TILE
     g["revealed"].add(idx)
+
+    g["mult"] = get_multiplier(len(g["revealed"]), g["mc"])
+
+    e = discord.Embed(color=BRAND_COLOR, title="💎 Mines")
+    e.description = f"Multiplier: {g['mult']:.2f}x"
+    e.set_footer(text=FOOTER)
+
+    await g["msg"].edit(embed=e, view=_mines_view(g))
 
     cleared = len(g["revealed"])
     g["mult"] = get_multiplier(cleared, mc)
