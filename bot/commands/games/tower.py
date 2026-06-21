@@ -114,7 +114,7 @@ class Tower(commands.Cog):
             return
         cfg = LEVELS[level]
         await subtract_balance(str(ctx.author.id), bet)
-        force = await should_force_lose(str(ctx.author.id), bet)
+        force = False 
         game = {"uid": ctx.author.id, "bet": bet, "cfg": cfg, "row": 0, "mult": 1.0, "force": force, "revealed": [], "msg": None, "tile_cb": None, "cash_cb": None}
         active_tower[str(ctx.author.id)] = game
 
