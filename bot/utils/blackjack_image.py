@@ -14,7 +14,7 @@ def card_to_file(card):
         "C": "clubs"
     }
 
-    return f"bot/assets/cards/{rank}_of_{suit_map[suit]}.png"
+    return f"assets/cards/{rank}_of_{suit_map[suit]}.png"
 
 def render_blackjack(player, dealer):
     img = Image.new("RGB", (1000, 500), (30, 120, 30))
